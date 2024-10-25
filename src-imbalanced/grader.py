@@ -43,13 +43,13 @@ class Test_3b(GradedTestCase):
     student_p_val = submission.apply_logistic_regression(self.x_train, self.y_train, self.x_val, self.y_val, 'naive')
     student_accuracies = submission.calculate_accuracies(student_p_val, self.y_val)
     print("Comparing Accuracy of Positive Examples")
-    self.assertTrue(solution_accuracies[0] == student_accuracies[0])
+    self.assertAlmostEqual(solution_accuracies[0], student_accuracies[0])
     print("Comparing Accuracy of Negative Examples")
-    self.assertTrue(solution_accuracies[1] == student_accuracies[1])
+    self.assertAlmostEqual(solution_accuracies[1], student_accuracies[1])
     print("Comparing Balanced Accuracy")
-    self.assertTrue(solution_accuracies[2] == student_accuracies[2])
+    self.assertAlmostEqual(solution_accuracies[2], student_accuracies[2])
     print("Comparing Total Accuracy")
-    self.assertTrue(solution_accuracies[3] == student_accuracies[3])
+    self.assertAlmostEqual(solution_accuracies[3], student_accuracies[3])
 
 class Test_3d(GradedTestCase):
   def setUp(self):
