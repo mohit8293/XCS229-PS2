@@ -99,7 +99,7 @@ class Test_1e(GradedTestCase):
 
   @graded()
   def test_0(self):
-    """1e-0-basic: GDA (self.theta shape check)"""
+    """1e-0-hidden: GDA (self.theta shape check)"""
     solution_gda = self.run_with_solution_if_possible(submission, lambda sub_or_sol:sub_or_sol.GDA)
     student_clf = submission.GDA()
     solution_clf = solution_gda()
