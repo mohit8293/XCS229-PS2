@@ -10,7 +10,7 @@
   "1c" : {"points":2, "question_id":"1c", "is_written":true, "is_coding":false, "is_extra_credit":false, "no_label":false},
   "1d" : {"points":2, "question_id":"1d", "is_written":true, "is_coding":false, "is_extra_credit":false, "no_label":false},
 
-  "1e-0-basic" : {"points":0.5, "question_id":"1e", "is_written":false, "is_coding":true, "is_extra_credit":false, "no_label":false},
+  "1e-0-hidden" : {"points":0.5, "question_id":"1e", "is_written":false, "is_coding":true, "is_extra_credit":false, "no_label":false},
   "1e-1-hidden" : {"points":1, "question_id":"1e", "is_written":false, "is_coding":true, "is_extra_credit":false, "no_label":false},
   "1e-2-basic" : {"points":0.5, "question_id":"1e", "is_written":false, "is_coding":true, "is_extra_credit":false, "no_label":false},
   "1e-3-hidden" : {"points":1, "question_id":"1e", "is_written":false, "is_coding":true, "is_extra_credit":false, "no_label":false},
