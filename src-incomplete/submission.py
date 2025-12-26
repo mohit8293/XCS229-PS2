@@ -60,6 +60,29 @@ def fully_observed_predictions(train_path, test_path, output_path_true, plot_pat
     # Problem (2a): Train and test on true labels (t)
     # Make sure to save predicted probabilities to output_path_true using np.savetxt()
     # *** START CODE HERE ***
+    #x_train, y_train = util.load_dataset(train_path, add_intercept=True)
+    data = np.loadtxt(train_path, delimiter=",", skiprows=1)
+    x_train = data[:,1:3]
+    t_train = data[:,0:1].reshape(-1)
+    y_train = data[:, 3:4].reshape(-1)
+    x_train = np.concatenate([np.ones((x_train.shape[0], 1)), x_train], axis=1)
+    clf = LogisticRegression()
+    theta = clf.fit(x_train, t_train)
+    print (theta)
+    clf.theta = theta
+    #x_eval, y_eval = util.load_dataset(valid_path, add_intercept=True)
+    data1 = np.loadtxt(test_path, delimiter=",", skiprows=1)
+    x_eval = data1[:,1:3]
+    t_eval = data1[:,0:1].reshape(-1)
+    x_eval = np.concatenate([np.ones((x_eval.shape[0], 1)), x_eval], axis=1)
+    g_z = clf.predict(x_eval)
+    full_predictions = g_z
+    print (full_predictions)
+    yhat = g_z > 0.5
+    print('LR Accuracy: %.2f' % np.mean( (yhat == 1) == (g_z == 1)))
+    np.savetxt(output_path_true, g_z)
+    util.plot(x_eval, t_eval, clf.theta, plot_path_true)
+    x_eval = util.add_intercept(x_eval)
     # *** END CODE HERE ***
     return full_predictions
 
@@ -81,6 +104,28 @@ def naive_partial_labels_predictions(train_path, test_path, output_path_naive, p
     # Problem (2b): Train on y-labels and test on true labels
     # Make sure to save predicted probabilities to output_path_naive using np.savetxt()
     # *** START CODE HERE ***
+    data = np.loadtxt(train_path, delimiter=",", skiprows=1)
+    x_train = data[:,1:3]
+    t_train = data[:,0:1].reshape(-1)
+    y_train = data[:, 3:4].reshape(-1)
+    x_train = np.concatenate([np.ones((x_train.shape[0], 1)), x_train], axis=1)
+    clf = LogisticRegression()
+    theta = clf.fit(x_train, y_train)
+    print (theta)
+    clf.theta = theta
+    #x_eval, y_eval = util.load_dataset(valid_path, add_intercept=True)
+    data1 = np.loadtxt(test_path, delimiter=",", skiprows=1)
+    x_eval = data1[:,1:3]
+    t_eval = data1[:,0:1].reshape(-1)
+    x_eval = np.concatenate([np.ones((x_eval.shape[0], 1)), x_eval], axis=1)
+    g_z = clf.predict(x_eval)
+    naive_predictions = g_z
+    print (naive_predictions)
+    yhat = g_z > 0.5
+    print('LR Accuracy: %.2f' % np.mean( (yhat == 1) == (g_z == 1)))
+    np.savetxt(output_path_naive, g_z)
+    util.plot_posonly(x_eval, t_eval, clf.theta, plot_path_naive, correction=1.0)
+    x_eval = util.add_intercept(x_eval)
     # *** END CODE HERE ***
     return naive_predictions, clf
 
@@ -102,6 +147,35 @@ def find_alpha_and_plot_correction(clf, valid_path, test_path, output_path_adjus
     # Problem (2f): Apply correction factor using validation set and test on true labels
     # Plot and use np.savetxt to save outputs to output_path_adjusted
     # *** START CODE HERE ***
+    valid1 = np.loadtxt(valid_path, delimiter=",", skiprows=1)
+    x_valid = valid1[:,1:3]
+    t_valid = valid1[:,0:1].reshape(-1)
+    y_valid = valid1[:, 3:4].reshape(-1)
+    x_valid = np.concatenate([np.ones((x_valid.shape[0], 1)), x_valid], axis=1)
+    # will use x_valid for prediction
+    #predic, clf =  naive_partial_labels_predictions()
+    x_valid_pos = x_valid[y_valid == 1]
+
+    valid_set_prediction = clf.predict(x_valid_pos)
+    alpha = np.mean(valid_set_prediction)
+    corrected_pred = naive_predictions / alpha
+    
+    print (corrected_pred)
+    yhat = corrected_pred > 0.5
+    print('LR Accuracy: %.2f' % np.mean( (yhat == 1) == (corrected_pred == 1)))
+    
+    data1 = np.loadtxt(test_path, delimiter=",", skiprows=1)
+    x_eval = data1[:,1:3]
+    t_eval = data1[:,0:1].reshape(-1)
+    x_eval = np.concatenate([np.ones((x_eval.shape[0], 1)), x_eval], axis=1)
+    
+    # Save corrected predictions
+    np.savetxt(output_path_adjusted, corrected_pred)
+
+    # Plot corrected predictions vs true labels
+    util.plot_posonly(x_eval, t_eval, clf.theta, plot_path_adjusted, correction= alpha)
+    #util.plot_posonly(x_eval, t_eval, corrected_pred, plot_path_adjusted, correction=alpha)
+    #x_eval = util.add_intercept(x_eval)
     # *** END CODE HERE ***
     return alpha
 

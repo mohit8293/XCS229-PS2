@@ -32,6 +32,28 @@ class LogisticRegression:
             y: Training example labels. Shape (n_examples,).
         """
         # *** START CODE HERE ***
+        if self.theta is None:
+            theta = np.zeros(x.shape[1])
+
+        #theta = np.zeros(x.shape[1])
+        # lets take g(z) and we know g'(z) = g(z) (1- g(z))
+        i = 0
+        for i in range(self.max_iter):    
+            prev_theta = theta
+            g_z = 1. / (1 + np.exp(-x.dot(theta)))
+            g_z_d = np.dot(x.T ,g_z - y)
+            #MSg_z_d = g_z.dot(1 - g_z)
+            d = np.diag(g_z * (1 - g_z))
+            H = x.T @ d @ x
+            #MSself.theta -= np.linalg.solve(H, g_z_d)
+            delta = np.linalg.solve(H, g_z_d)
+            theta = theta - delta
+            print(prev_theta , theta, delta)
+            if np.linalg.norm(prev_theta - theta) < self.eps:
+                print('Converged in %d iterations' % i , theta)
+                self.theta = theta
+                return self.theta
+
         # *** END CODE HERE ***
 
     def predict(self, x):
@@ -44,4 +66,6 @@ class LogisticRegression:
             Outputs of shape (n_examples,).
         """
         # *** START CODE HERE ***
+        g_z = 1. / (1 + np.exp(-x.dot(self.theta)))
+        return g_z
         # *** END CODE HERE ***

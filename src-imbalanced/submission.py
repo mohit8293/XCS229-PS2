@@ -34,6 +34,14 @@ def apply_logistic_regression(x_train, y_train, x_val, y_val, version):
     theta = None # theta of logreg classifier after fitting to train data
     
     # *** START CODE HERE ***
+    clf = LogisticRegression() 
+    theta = clf.fit(x_train,y_train)
+    clf.theta = theta
+    p_val = clf.predict(x_val)
+    print(p_val)
+    yhat = p_val > 0.5
+    print('Accuracy: %.2f' % np.mean( (yhat == 1) == (y_val == 1)))
+    
     # *** END CODE HERE
 
     if version == 'naive': 
@@ -65,6 +73,18 @@ def calculate_accuracies(p_val, y_val):
     A_1 = A_2 = A_balanced = A = 0
 
     # *** START CODE HERE ***
+    yhat = p_val > 0.5
+    true_pos =  np.sum((yhat == 1) & (y_val == 1))
+    true_neg =  np.sum((yhat == 0) & (y_val == 0))
+    false_neg =  np.sum((yhat == 0) & (y_val == 1))
+    false_pos =  np.sum((yhat == 1) & (y_val == 0))
+    A_1 = true_pos / (true_pos + false_neg)
+    A_2 = true_neg / (true_neg + false_pos)
+    A_balanced = 0.5 * (A_1 + A_2)
+    A = (true_pos + true_neg) / (true_pos + true_neg + false_pos + false_neg)
+    print ("true_pos, true_neg , false_neg, false_pos , A_1 ,A_2,  A_balanced")
+    print (true_pos, true_neg , false_neg, false_pos , A_1 , A_2, A_balanced)
+
     # *** END CODE HERE
 
     return (A_1, A_2, A_balanced, A)
@@ -95,6 +115,18 @@ def upsample_minority_class(x_train, y_train):
     y_train_new = []
 
     # *** START CODE HERE ***
+    x_train_pos = x_train[y_train == 1]
+    y_train_pos = y_train[y_train == 1]
+    x_train_neg = x_train[y_train == 0]
+    y_train_neg = y_train[y_train == 0]
+
+    rep =int(1/kappa)
+    x_pos_rep = np.repeat(x_train_pos, rep, axis=0)
+    y_pos_rep = np.repeat(y_train_pos, rep, axis=0)
+    x_train_new = np.concatenate([x_train_neg, x_pos_rep], axis=0)
+    y_train_new = np.concatenate([y_train_neg, y_pos_rep], axis=0)
+    
+
     # *** END CODE HERE
 
     return (x_train_new, y_train_new)
